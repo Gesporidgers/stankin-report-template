@@ -1,0 +1,92 @@
+\begingroup
+	\noindent
+	\fontsize{12pt}{10pt}\selectfont
+	{
+		\centering
+		\bfseries\noindent
+		\includegraphics[width=54mm]{stankin-logo}\\
+		МИНОБРНАУКИ РОССИИ\\
+		федеральное государственное автономное образовательное учреждение\\
+		высшего образования\\
+		«Московский государственный технологический университет «СТАНКИН»\\
+		(ФГАОУ ВО <<МГТУ <<СТАНКИН>>) \\
+    }
+
+	\noindent\rule{\textwidth}{0.4pt}
+
+    \noindent\begin{minipage}[t]{0.4\textwidth}
+        \bfseries
+		Институт \\
+        Информационных \\
+        Технологий
+    \end{minipage}
+    \hfill
+	\noindent\begin{minipage}[t]{0.5\textwidth}
+		\bfseries\raggedleft
+		Кафедра \\
+		информационных технологий \\
+		и вычислительных систем
+	\end{minipage}
+
+	\vspace{2.5em}
+
+	\noindent\fontsize{14pt}{12pt}\selectfont
+	{
+		\centering
+		
+		\ifcase\type
+		ОТЧЁТ ПО ЛАБОРАТОРНОЙ РАБОТЕ № \thelab\\
+		\or
+		ОТЧЁТ ПО ЛАБОРАТОРНЫМ РАБОТАМ \\
+		\or
+		КУРСОВАЯ РАБОТА \\
+		\or
+		КУРСОВОЙ ПРОЕКТ \\
+		\fi
+		ПО ДИСЦИПЛИНЕ \\
+		<<\subject>> 
+		\\
+	}
+
+	\vspace{2em}
+
+	\noindent СТУДЕНТА \underline{\makebox[.96cm]{\textit{\thecourse\strut}}} КУРСА 
+	\stackunder{\underline{\makebox[5.5cm]{\ifcase\degree
+											бакалавриата
+											\or
+											магистратуры\fi\strut}}}{\scriptsize{(уровень проффесионального образования)}} ГРУППЫ \underline{\makebox[3.25cm]{\group\strut}}
+	
+	\vspace{1em}
+	
+	\noindent\stackunder{\bfseries \student}{\rule{\linewidth}{1pt}}
+	
+	\vspace{1em}
+	{\centering\noindent НА ТЕМУ\\}
+	
+	\vspace{1.5mm}
+	
+	\noindent\underline{\parbox[c]{\linewidth}{\centering\theme}}
+	
+	\vspace{2em}
+	
+	\noindent\begin{tabularx}{\linewidth}{>{\hsize=.25\hsize\linewidth=\hsize}X>{\hsize=.75\hsize\linewidth=\hsize}X}
+		Направление: & \major \\
+		Профиль подготовки: & \profile \\
+	\end{tabularx}
+	
+	\vspace{2em}
+	
+	\noindent Отчет сдан <<\makebox[1cm]{\hrulefill}>> \makebox[3.2cm]{\hrulefill} 20\makebox[2em]{\hrulefill} г.
+	
+	\vspace{1em}
+	
+	\noindent Оценка \makebox[6cm]{\hrulefill}
+	
+	\vspace{1em}
+	
+	\noindent Преподаватель \stackunder{\underline{\makebox[9.5cm][c]{\strut\prepod}}}{\scriptsize\textit{(Ф.И.О., должность, степень, звание.)}} \hspace{1cm} \stackunder{\underline{\makebox[2.36cm]{\strut}}}{\scriptsize\textit{(подпись)}}
+	
+	\vfill
+	
+	{\centering\noindent МОСКВА \the\year \\}
+\endgroup

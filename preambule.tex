@@ -1,0 +1,91 @@
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\usepackage{placeins}
+\usepackage{tabularx}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{stackengine}
+\usepackage{standalone}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{pgfplots}
+\usepackage{tikz}
+\usetikzlibrary{shapes, positioning, graphs,arrows.meta,quotes, calc}
+
+
+\ifUseMinted
+	\usepackage[newfloat,cache]{minted}
+	\setminted{linenos=false,
+		style=default,
+		fontsize=\fontsize{9pt}{9pt},
+		frame=lines,
+		breaklines=true,
+		samepage=false
+	}
+	\newenvironment{longlisting}{\captionsetup{type=listing}}{}
+	\SetupFloatingEnvironment{listing}{name=Листинг}
+\fi
+
+\ifUseCsv
+	\usepackage{csvsimple}
+\fi
+
+\ifUseHypenat
+	\usepackage[none]{hyphenat}
+\fi
+
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\setmainfont{Times New Roman}
+\setmonofont{Courier New}
+\newfontfamily{\cyrillicfont}{Times New Roman}[Mapping=tex-text]
+\newfontfamily{\cyrillicfonttt}{Courier New}[Mapping=tex-text]
+
+\setdefaultlanguage{russian}
+\setotherlanguage{english}
+
+\graphicspath{{img}}
+\onehalfspacing
+
+\usepackage[left=3cm, right=1.5cm, top=1.5cm, bottom=2cm]{geometry}
+
+
+
+\pagestyle{fancy}
+\fancyfoot{} %пустой нижний колонтитул
+\fancyhead{} %пустой верхний колонтитул
+\renewcommand{\headrulewidth}{0pt}
+
+\titleformat{\section}{\centering\bfseries\large\MakeUppercase}{}{0em}{}
+\titleformat{\subsection}{\bfseries\centering}{}{0em}{}
+\titleformat{\subsubsection}{\bfseries}{}{0em}{}
+
+\floatplacement{figure}{!hbt}
+\floatplacement{table}{!hbt}
+
+\captionsetup[figure]{
+	labelsep=endash, 
+	format=plain,
+	font={onehalfspacing},
+	skip=0ex, 
+}                       
+
+%Подпись табл. справа
+\captionsetup[table]{
+	justification=raggedleft,
+	labelsep=endash, 
+	format=plain, 
+	singlelinecheck=false,
+	font={onehalfspacing},
+} 
+
+\AtBeginEnvironment{tabular}{\fontsize{12pt}{14pt}\selectfont}
+\AtBeginEnvironment{tabularx}{\fontsize{12pt}{14pt}\selectfont}
