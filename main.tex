@@ -9,11 +9,25 @@
 
 
 \begin{document}
+	\sloppy
+	\hbadness=100000
+	
+	\pagestyle{empty}
     \input{title.tex}
     \newpage
     \renewcommand{\arraystretch}{1.5} 
     
+%    \tableofcontents
+%    \newpage
+
+	\pagestyle{fancy}
+    \input{content.tex}
     
+    \ifUseBiblio
+    
+    \printbibliography[title={Список литературы}]
+    
+    \fi
 \end{document}
 
 
