@@ -17,8 +17,10 @@
     \newpage
     \renewcommand{\arraystretch}{1.5} 
     
-%    \tableofcontents
-%    \newpage
+    \ifMakeTOC
+    \tableofcontents
+    \newpage
+    \fi
 
 	\pagestyle{fancy}
     \input{content.tex}

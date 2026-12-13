@@ -74,6 +74,22 @@
 	
 \fi
 
+\ifMakeTOC
+	\usepackage{tocloft} 
+	\renewcommand{\cfttoctitlefont}{\hfill\bfseries}
+	\renewcommand{\cftaftertoctitle}{\hfill\vspace{1em}}
+	
+	\renewcommand{\cftpnumalign}{r}
+	
+	\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+	\renewcommand{\cftsecfont}{\normalfont}        % обычный шрифт
+	\renewcommand{\cftsecpagefont}{\normalfont}    % шрифт номеров страниц
+	\setlength{\cftbeforesecskip}{0.0em} 
+	\setlength{\cftsecnumwidth}{0pt}
+	\renewcommand{\numberline}[1]{}
+	
+\fi
+
 % ==============================================
 
 \usepackage{hyperref}
@@ -97,13 +113,13 @@
 
 \pagestyle{fancy}
 \fancyfoot{} %пустой нижний колонтитул
+\fancyhead{}
 \fancyhead[C]{\thepage} %пустой верхний колонтитул
 \renewcommand{\headrulewidth}{0pt}
 
 \setlength{\topmargin}{-1in + 13mm}
 \setlength{\headheight}{4mm}
 \setlength{\headsep}{3mm}
-
 
 
 \titleformat{\section}{\centering\bfseries\large\MakeUppercase}{}{0em}{}

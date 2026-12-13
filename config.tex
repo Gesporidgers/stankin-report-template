@@ -4,9 +4,9 @@
 
 \edef\thelab{4}	% Номер (только для лабораторных)
 
-\edef\subject{Математическое и компьютерное моделирование}	% Предмет
+\edef\subject{Очень крутой предмет}	% Предмет
 \edef\theme{Численное решение системы уравнений Ньютона}	% Тема
-\edef\prepod{Палванов М. Р., ст. преп.}		% Препод вместе с его должностью
+\edef\prepod{Гаврилов А. Г. к.т.н. доцент}		% Препод вместе с его должностью
 
 \edef\student{РЫБАКОВА ТИМОФЕЯ ЕВГЕНЬЕВИЧА} % ФИО в родительном падеже!!
 \edef\group{ИДМ-26-08}						% Группа
@@ -18,12 +18,20 @@
 
 \newif\ifUseMinted
 \UseMintedfalse			% Подсветка листингов кода
+%\UseMintedtrue
 
 \newif\ifUseCsv			% Использование csv для таблиц
 \UseCsvfalse
+%\UseCsvtrue
 
 \newif\ifUseHypenat		% Переносить ли слова
 \UseHypenatfalse
+%\UseHypenattrue
 
 \newif\ifUseBiblio		% Нужен ли список литературы
 \UseBibliofalse
+%\UseBibliotrue
+
+\newif\ifMakeTOC
+%\MakeTOCfalse
+\MakeTOCtrue
