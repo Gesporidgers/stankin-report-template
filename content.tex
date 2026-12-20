@@ -1,3 +1,27 @@
+\section{Структура шаблона}
+Список файлов и в какие можно вносить изменения отражены в таблице \ref{table:structure}.
+
+\begin{table}
+	\centering
+	\caption{Структура проекта}
+	\label{table:structure}
+	\begin{tabular}{|c|p{11cm}|}
+		\hline
+		\textbf{Файл} & \textbf{Описание} \\
+		\hline
+		\verb|config.tex| & Конфигурационный файл в который необходимо внести все свои данные для титульного листа \\
+		\hline
+		\verb|content.tex| & Основное содержание работы \\
+		\hline
+		\verb|main.tex| & Файл, который необходимо запускать на компиляцию. Вносить изменения не рекомендуется \\
+		\hline
+		\verb|preambule.tex| & Файл с пакетами для компиляции всего документа. Менять нельзя. \\
+		\hline
+		\verb|title.tex| & Титульный лист основной. Не рекомендуется изменять. \\
+		\hline
+	\end{tabular}
+\end{table}
+
 \section{Настройка титульного листа}
 
 Данный шаблон предназначен для оформления отчётов по работам, кроме отчётов по практикам, в вузе ФГАОУ ВО МГТУ <<СТАНКИН>>. В данном шаблоне имеется возможность изменять все настройки:
@@ -47,3 +71,37 @@
 В данном шаблоне используются пакеты, которые могут работать только при использовании компиляторов XeLaTeX или LuaLaTeX. По этой причине нужно использовать именно их. Или можно использовать систему сборки Latexmk, которой нужно также указать компилятор нужный путём \verb|-pdfxe|.
 
 Для работы подсветки листингов необходимо установить Python, а также разрешить Latex его использовать путём добавления опции \verb|--shell-escape -8bit|.
+
+\section{Пример листинга}
+Пример работы пакета Minted представлен в листинге \ref{list}.
+\begin{listing}[hbt]
+	\caption{csv\_writer.h}
+	\label{list}
+	\begin{minted}{cpp}
+#pragma once
+#include <iostream>
+#include <fstream>
+class csv_writer
+{
+	private:
+	std::ofstream file;
+	bool first = true;
+	public:
+	csv_writer(std::string filename) : file(filename) {}
+	~csv_writer() { file.close(); }
+	
+	template<typename T>
+	inline csv_writer& operator<<(const T& value) {
+		if (!first)
+		file << ',';
+		file << value;
+		first = false;
+		return *this;
+	}
+	inline void end_row() { file << '\n'; first = true; }
+	inline void close() { file.close(); }
+};
+	
+	\end{minted}
+\end{listing}
+\FloatBarrier
